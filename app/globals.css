@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
+/* Light mode variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #D74A04;
+
+  --background-light: #F9F9F9;
+  --background-dark: #1A1A1A;
+
+  --text-light: #1A1A1A;
+  --text-dark: #F9F9F9;
+  --text-light-primary: #1c120c;
+  --text-light-secondary: #a06446;
+
+  --card-light: #FFFFFF;
+  --card-dark: #2C2C2C;
+
+  --border-light: #EAEAEA;
+  --border-dark: #3C3C3C;
+
+  --subtle-text-light: #666666;
+  --subtle-text-dark: #A0A0A0;
+
+  --radius-default: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  --font-display: "Inter", sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+
+  --color-background-light: var(--background-light);
+  --color-background-dark: var(--background-dark);
+
+  --color-text-light: var(--text-light);
+  --color-text-dark: var(--text-dark);
+
+  /*--color-text-light-primary: var(--text-light-primary);
+  --color-text-light-secondary: var(--text-light-secondary);*/
+
+  --color-card-light: var(--card-light);
+  --color-card-dark: var(--card-dark);
+
+  --color-border-light: var(--border-light);
+  --color-border-dark: var(--border-dark);
+
+  --color-subtle-text-light: var(--subtle-text-light);
+  --color-subtle-text-dark: var(--subtle-text-dark);
+
+  --radius: var(--radius-default);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Default global font */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.swiper-pagination-bullet {
+  background-color: rgba(255, 255, 255, 0.56) !important;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #D74A04 !important;
 }

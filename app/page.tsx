@@ -1,65 +1,52 @@
-import Image from "next/image";
+import Slider from "@/components/Slider";
+import Collection from "@/components/Collection";
+import Card from "@/components/Card";
+import Feedback from "@/components/Feedback";
+import React from "react";
+const features = [
+    {
+        title: "Qualité Inégalée",
+        description: "Nous sélectionnons uniquement les meilleurs matériaux et outils pour garantir le succès de vos projets.",
+        icon: "verified",
+    },
+    {
+        title: "Prix Compétitifs",
+        description: "Obtenez le meilleur rapport qualité-prix grâce à nos tarifs justes et compétitifs.",
+        icon: "sell",
+    },
+    {
+        title: "Livraison Rapide et Fiable",
+        description: "Votre commande arrivera rapidement et en toute sécurité à votre porte, où que vous soyez.",
+        icon: "local_shipping",
+    },
+];
+export default function Page() {
+    return (
+        <>
+            <Slider src="/home/hero.jpg" title="Smart Fournitures"
+                    desc="Votre source de confiance pour toutes les fournitures et accessoires de couture.
+                        Fils de qualité, tissus haut de gamme, outils de précision et tout ce dont vous avez besoin
+                        pour donner vie à vos créations." />
+            <Collection />
+            <section className="flex flex-col gap-10 px-4 md:px-6 lg:px-8 py-10 md:py-16">
+                <div className="flex flex-col gap-4 text-center items-center">
+                    <h1 className="text-text-light text-3xl font-bold leading-tight tracking-tight max-w-2xl">
+                        Pourquoi choisir Smart Fournitures ?
+                    </h1>
+                    <p className="text-subtle-text-light text-base font-normal leading-normal max-w-2xl">
+                        Nous nous engageons à fournir les meilleurs produits et services pour tous vos besoins en couture, afin de vous aider à créer en toute confiance.
+                    </p>
+                </div>
 
-export default function Home() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {features.map((feature, index) => (
+                        <Card key={index} title={feature.title} icon={feature.icon} desc={feature.description} />
+
+                    ))}
+                </div>
+            </section>
+
+            <Feedback />
+        </>
+    );
 }
